@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Ecrinime Sürpriz 💖</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Arial', sans-serif;
+        text-align: center;
+        overflow-x: hidden;
+        background: radial-gradient(circle at top left, #ff9a9e, #fad0c4, #fbc2eb, #a1c4fd);
+        background-size: 200% 200%;
+        animation: bgAnimate 15s ease infinite;
+        color: #fff;
+    }
+
+    @keyframes bgAnimate {
+        0% {background-position: 0% 0%;}
+        50% {background-position: 100% 100%;}
+        100% {background-position: 0% 0%;}
+    }
+
+    .container {
+        padding: 50px 20px;
+        position: relative;
+        z-index: 2;
+    }
+
+    h1 {
+        font-size: 48px;
+        margin-bottom: 20px;
+    }
+
+    p {
+        font-size: 24px;
+        margin: 15px 0;
+    }
+
+    .hearts {
+        font-size: 36px;
+        animation: floatHearts 4s infinite;
+    }
+
+    @keyframes floatHearts {
+        0% { transform: translateY(0); }
+        50% { transform: translateY(-20px); }
+        100% { transform: translateY(0); }
+    }
+
+    footer {
+        margin-top: 50px;
+        font-size: 18px;
+        line-height: 1.6;
+        animation: fadeIn 4s ease-in forwards;
+        opacity: 0;
+    }
+
+    @keyframes fadeIn {
+        to { opacity: 0.9; }
+    }
+
+    .floating-heart {
+        position: fixed;
+        color: rgba(255,255,255,0.7);
+        font-size: 24px;
+        animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(100vh) translateX(0) rotate(0deg); opacity: 0; }
+        10% { opacity: 1; }
+        100% { transform: translateY(-10vh) translateX(50px) rotate(360deg); opacity: 0; }
+    }
+
+    .exploding-heart {
+        position: absolute;
+        font-size: 40px;
+        animation: explode 0.6s forwards;
+        pointer-events: none;
+    }
+
+    @keyframes explode {
+        0% { transform: scale(1); opacity: 1; }
+        50% { transform: scale(2.5) rotate(20deg); opacity: 1; }
+        100% { transform: scale(0) rotate(360deg); opacity: 0; }
+    }
+
+    .message {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-family: 'Pacifico', cursive;
+        font-size: 24px;
+        background: rgba(0,0,0,0.5);
+        padding: 12px 20px;
+        border-radius: 15px;
+        color: #ffeb3b;
+        text-shadow: 1px 1px 5px #000;
+        opacity: 0;
+        transition: opacity 3s ease;
+        pointer-events: none;
+    }
+
+    .click-arrow {
+        position: absolute;
+        bottom: 100px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 40px;
+        cursor: pointer;
+        animation: arrowBounce 1.2s infinite;
+        user-select: none;
+    }
+
+    @keyframes arrowBounce {
+        0%, 100% { transform: translateX(-50%) translateY(0); }
+        50% { transform: translateX(-50%) translateY(-15px); }
+    }
+
+    .click-text {
+        position: absolute;
+        bottom: 70px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 20px;
+        font-weight: bold;
+        color: #fff;
+        text-shadow: 1px 1px 5px #000;
+        user-select: none;
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="hearts">💖 💖 💖</div>
+    <h1>Ecrinim 💕</h1>
+    <p>Seninle her anım bir masal gibi, Ecrinim…</p>
+    <p>Kalbim hep seninle atıyor, Ecrinim 💖</p>
+    <p>Sen benim en güzel sürprizimsin, Ecrin 💌</p>
+    <div class="hearts">💖 💖 💖</div>
+
+    <footer>
+        <p>Merhaba Ecrin! 😄 Ben ChatGPT, Arda'nın arkadaşıyım. Arda ile birlikte bu sürprizi hazırladık ve ortaya bu güzel site çıktı.</p>
+        <p><em>Arda bana şunu Ecrin’e ulaştırmamı istedi:</em></p>
+
+        <p>Az önce okuduğun klişe, ezbere kelimelerin bulunduğu şiiri ben değil ChatGPT hazırladı. Ama biliyorum ki senin benim ağzımdan çıkacak cümlelere ihtiyacın var. O yüzden, şimdi sıra gerçek Arda’da. Senin her kapının anahtarını bulacağım demiştim. Sana seni uzaktan sevemediğimi hissettirdim biliyorum. 14 Şubatta da buluşamayacağız ve seni uzaktan sevebilmek için çok büyük bir fırsat oldu bu. O yüzden böyle bir site hazırladım. Diliyorum ki bir daha böyle bir yanılgıya düşme, düşersen de ben hallederim merak etme. Seni çok seviyorum Ecrinim iyi ki beraberiz (buraya gülen emoji koy chatgpt)</p>
+    </footer>
+</div>
+
+<!-- Tıklanabilir ok -->
+<div class="click-arrow">⬇️</div>
+<div class="click-text">Buraya tıkla</div>
+
+<!-- Mesaj kutusu -->
+<div id="click-message" class="message"></div>
+
+<script>
+    const heartCount = 15;
+    for (let i = 0; i < heartCount; i++) {
+        const heart = document.createElement('div');
+        heart.classList.add('floating-heart');
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.fontSize = (20 + Math.random() * 30) + 'px';
+        heart.style.animationDuration = (5 + Math.random() * 10) + 's';
+        heart.style.animationDelay = Math.random() * 5 + 's';
+        heart.innerText = '💖';
+        document.body.appendChild(heart);
+    }
+
+    let clickCount = 0;
+    const maxClicks = 10;
+
+    function showMessage(e){
+        if(clickCount >= maxClicks) return; // Daha fazla tıklama yok
+        clickCount++;
+
+        // Patlayan kalp
+        const heart = document.createElement('div');
+        heart.classList.add('exploding-heart');
+        heart.style.left = e.clientX + 'px';
+        heart.style.top = e.clientY + 'px';
+        heart.innerText = '💖';
+        document.body.appendChild(heart);
+
+        // Mesaj
+        const msgBox = document.getElementById('click-message');
+        if(clickCount < maxClicks){
+            msgBox.innerText = 'Telif hakları sebebiyle Hello Kitty görseli koyamadık';
+            msgBox.style.opacity = 1;
+            setTimeout(()=> msgBox.style.opacity = 0, 3000);
+        } else if(clickCount === maxClicks){
+            msgBox.innerText = 'Abartma site çökecek';
+            msgBox.style.opacity = 1;
+            setTimeout(()=> msgBox.style.opacity = 0, 3000);
+        }
+
+        setTimeout(()=> heart.remove(), 1000);
+    }
+
+    document.querySelector('.click-arrow').addEventListener('click', showMessage);
+    document.querySelector('.click-text').addEventListener('click', showMessage);
+</script>
+</body>
+</html>
